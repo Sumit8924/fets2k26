@@ -88,7 +88,6 @@
             margin: 0 3px;
         }
         
-        /* Sequential animation for each letter */
         .loader-letter:nth-child(1) { animation-delay: 0.1s; }
         .loader-letter:nth-child(2) { animation-delay: 0.2s; }
         .loader-letter:nth-child(3) { animation-delay: 0.3s; }
@@ -145,8 +144,7 @@
             visibility: hidden;
         }
 
-
-        /* Sticky Navigation - UPDATED */
+        /* === UPDATED STICKY NAVIGATION - DESKTOP === */
         .et-hero-tabs-container {
             display: flex;
             flex-direction: row;
@@ -161,10 +159,122 @@
             backdrop-filter: blur(10px);
             border-bottom: 2px solid #ff4733;
             -webkit-backdrop-filter: blur(10px);
-            padding: 0 10px;
+            padding: 0 20px;
+            justify-content: center;
+            align-items: center;
         }
 
-        /* User Profile Section in Navigation - NEW */
+        .et-hero-tab {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            color: #ffffff;
+            letter-spacing: 0.1rem;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            padding: 0 5px;
+            min-height: 70px;
+            max-width: 120px;
+        }
+
+        .et-hero-tab:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: #ff4733;
+            transition: all 0.3s ease;
+        }
+
+        .et-hero-tab:hover {
+            color: #ffcc33;
+            background: rgba(255, 71, 51, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .et-hero-tab:hover:before {
+            width: 80%;
+        }
+
+        .et-hero-tab i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        .et-hero-tab.active {
+            color: #ffcc33 !important;
+            background: rgba(255, 71, 51, 0.25) !important;
+        }
+        .et-hero-tab.active:before {
+            width: 80% !important;
+        }
+
+        /* User Authentication Button (Desktop) */
+        .user-auth-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .user-auth-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 71, 51, 0.3);
+            color: white;
+            letter-spacing: 0.1rem;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            padding: 0 15px;
+            min-height: 70px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .user-auth-btn:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: #ff4733;
+            transition: all 0.3s ease;
+        }
+
+        .user-auth-btn:hover {
+            color: #ffcc33;
+            background: rgba(255, 71, 51, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .user-auth-btn:hover:before {
+            width: 80%;
+        }
+
+        .user-auth-btn i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* User Profile Section (when logged in, desktop) */
         .user-profile-section {
             display: flex;
             align-items: center;
@@ -328,125 +438,183 @@
             color: #ff6666;
         }
 
-        .et-hero-tab {
+        /* ================= MOBILE NAV (from index.html) ================= */
+        .mobile-menu-btn {
+            position: fixed; 
+            top: 15px; 
+            right: 15px; 
+            width: 45px; 
+            height: 45px;
+            background: transparent;
+            border-radius: 50%; 
+            display: none;
+            align-items: center; 
+            justify-content: center; 
+            z-index: 2001; 
+            cursor: pointer;
+            border: 1px solid rgba(255, 204, 51, 0.5);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        .mobile-menu-btn:hover {
+            background: transparent;
+            transform: scale(1.05);
+            box-shadow: 0 3px 15px rgba(255, 71, 51, 0.3);
+        }
+        .mobile-menu-btn i { 
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .mobile-nav-overlay {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95); 
+            z-index: 2000; 
+            display: none;
+            backdrop-filter: blur(10px);
+        }
+        .mobile-nav-overlay.active { display: block; }
+        
+        .mobile-nav-container {
+            position: absolute; 
+            top: 0; 
+            right: 0; 
+            width: 85%; 
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+            overflow-y: auto; 
+            border-left: 2px solid #ff4733;
+            transform: translateX(100%); 
+            animation: slideIn 0.4s ease forwards;
+        }
+        @keyframes slideIn { to { transform: translateX(0); } }
+        
+        .mobile-nav-header { 
+            padding: 25px 20px; 
+            border-bottom: 1px solid rgba(255, 71, 51, 0.3); 
+            display: flex; 
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .mobile-user-info {
             display: flex;
-            justify-content: center;
             align-items: center;
-            flex: 1;
-            color: #ffffff;
-            letter-spacing: 0.1rem;
-            transition: all 0.3s ease;
-            font-size: 1rem;
-            font-family: 'Rajdhani', sans-serif;
-            font-weight: 600;
-            text-decoration: none;
-            position: relative;
-            overflow: hidden;
-            padding: 0 5px;
-            min-height: 70px;
-            max-width: 120px;
+            gap: 15px;
         }
-
-        .signup-link {
-            text-align: center;
+        
+        .mobile-user-icon {
+            font-size: 2.5rem;
+            color: #ff9966;
+        }
+        
+        .mobile-close-btn { 
+            background: none; 
+            border: none; 
+            color: #ffcc33; 
+            font-size: 1.5rem; 
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .mobile-nav-menu { padding: 20px; }
+        .mobile-nav-item { 
+            display: flex; 
+            align-items: center; 
+            padding: 15px; 
+            color: white; 
+            text-decoration: none; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-nav-item:hover {
+            background: rgba(255, 71, 51, 0.1);
+            padding-left: 25px;
+        }
+        
+        .mobile-nav-item i { margin-right: 15px; color: #ff9966; }
+        
+        /* Mobile Auth Buttons with Proper Colors */
+        .mobile-auth-buttons { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 10px; 
             margin-top: 20px;
-            color: #ff9966;
-            font-size: 1.1rem;
-        }
-
-        .signup-link a {
-            color: #ffcc33;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            position: relative;
-            padding-bottom: 2px;
-        }
-
-        .signup-link a:before {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #ff4733;
-            transition: width 0.3s ease;
-        }
-
-        .signup-link a:hover {
-            color: #ff9966;
-        }
-
-        .signup-link a:hover:before {
-            width: 100%;
+            padding: 0 15px;
         }
         
-        .signup-btn {
-            display: inline-flex;
+        .mobile-login-btn {
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            background: linear-gradient(135deg, #3366ff, #33ccff);
-            color: white;
-            padding: 12px 25px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-family: 'Orbitron', sans-serif;
+            padding: 12px;
+            border-radius: 6px;
             font-weight: 600;
-            font-size: 1.1rem;
-            letter-spacing: 1px;
+            text-decoration: none;
+            border: 2px solid rgba(255, 71, 51, 0.6);
+            font-size: 1rem;
+            width: 100%;
+            background: rgba(255, 71, 51, 0.2);
+            color: #ff9966;
             transition: all 0.3s ease;
-            margin-top: 10px;
-            box-shadow: 0 5px 15px rgba(51, 102, 255, 0.3);
-            border: 2px solid rgba(51, 102, 255, 0.5);
-        }
-
-        .signup-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(51, 102, 255, 0.5);
-            background: linear-gradient(135deg, #2255ee, #22bbee);
-            color: #ffcc33;
-        }
-
-        .signup-btn:active {
-            transform: translateY(-1px);
         }
         
-        .et-hero-tab:before {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 3px;
-            background: #ff4733;
-            transition: all 0.3s ease;
-        }
-
-        .et-hero-tab:hover {
+        .mobile-login-btn:hover {
+            background: rgba(255, 71, 51, 0.3);
             color: #ffcc33;
-            background: rgba(255, 71, 51, 0.15);
+            border-color: #ff4733;
             transform: translateY(-2px);
         }
-
-        .et-hero-tab:hover:before {
-            width: 80%;
-        }
-
-        .et-hero-tab i {
-            margin-right: 8px;
-            font-size: 1.1rem;
-        }
-
-        .et-hero-tab.active {
-            color: #ffcc33 !important;
-            background: rgba(255, 71, 51, 0.25) !important;
+        
+        .mobile-signup-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid transparent;
+            font-size: 1rem;
+            width: 100%;
+            background: linear-gradient(135deg, #ff4733, #ff9966);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 71, 51, 0.3);
+            transition: all 0.3s ease;
         }
         
-        .et-hero-tab.active:before {
-            width: 80% !important;
+        .mobile-signup-btn:hover {
+            background: linear-gradient(135deg, #ff3366, #ffcc33);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 71, 51, 0.5);
+        }
+        
+        .mobile-profile-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid rgba(255, 204, 51, 0.5);
+            font-size: 1rem;
+            width: 100%;
+            background: rgba(255, 204, 51, 0.15);
+            color: #ffcc33;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-profile-btn:hover {
+            background: rgba(255, 204, 51, 0.3);
+            transform: translateY(-2px);
         }
 
         /* Login Container */
@@ -643,11 +811,70 @@
             letter-spacing: 1px;
         }
 
-        .social-login {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
+        .signup-link {
+            text-align: center;
             margin-top: 20px;
+            color: #ff9966;
+            font-size: 1.1rem;
+        }
+
+        .signup-link a {
+            color: #ffcc33;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        .signup-link a:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff4733;
+            transition: width 0.3s ease;
+        }
+
+        .signup-link a:hover {
+            color: #ff9966;
+        }
+
+        .signup-link a:hover:before {
+            width: 100%;
+        }
+        
+        .signup-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #3366ff, #33ccff);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(51, 102, 255, 0.3);
+            border: 2px solid rgba(51, 102, 255, 0.5);
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(51, 102, 255, 0.5);
+            background: linear-gradient(135deg, #2255ee, #22bbee);
+            color: #ffcc33;
+        }
+
+        .signup-btn:active {
+            transform: translateY(-1px);
         }
 
         /* Notification */
@@ -796,40 +1023,15 @@
         }
 
         /* Responsive Design */
-        @media (max-width: 1024px) {
-            .et-hero-tab {
-                max-width: 100px;
-                font-size: 0.9rem;
+        @media (max-width: 991px) {
+            .et-hero-tabs-container { 
+                display: none !important; 
             }
-            
-            .user-name {
-                max-width: 120px;
+            .mobile-menu-btn { 
+                display: flex !important; 
             }
-        }
-
-        @media (max-width: 900px) {
-            .et-hero-tabs-container {
-                padding: 0 5px;
-            }
-            
-            .et-hero-tab {
-                max-width: 90px;
-                font-size: 0.85rem;
-                padding: 0 3px;
-            }
-            
-            .et-hero-tab i {
-                margin-right: 5px;
-                font-size: 1rem;
-            }
-            
-            .user-profile-section {
-                padding: 0 10px;
-            }
-            
-            .user-name {
-                max-width: 100px;
-                font-size: 0.85rem;
+            .login-container {
+                margin-top: 20px;
             }
         }
 
@@ -852,43 +1054,12 @@
                 width: 150px;
             }
             
-            .et-hero-tabs-container {
-                height: 60px;
-                flex-wrap: wrap;
-            }
-            
-            .et-hero-tab {
-                min-height: 60px;
-                font-size: 0.8rem;
-                padding: 0 8px;
-                flex: 1 0 25%;
-                max-width: none;
-            }
-            
-            .et-hero-tab i {
-                margin-right: 6px;
-                font-size: 0.9rem;
-            }
-            
-            .user-profile-section {
-                order: -1;
-                width: 100%;
-                justify-content: flex-end;
-                padding: 5px 10px;
-                margin: 0;
-            }
-            
-            .user-info {
-                padding: 5px 12px;
-            }
-            
-            .user-name {
-                max-width: 200px;
-                font-size: 0.9rem;
-            }
-            
             .loader-letter {
                 font-size: 3rem;
+            }
+            
+            .mobile-nav-container {
+                width: 80%;
             }
         }
 
@@ -921,45 +1092,6 @@
                 gap: 15px;
             }
             
-            .et-hero-tabs-container {
-                height: auto;
-                min-height: 60px;
-            }
-            
-            .et-hero-tab {
-                flex: 0 0 33.333%;
-                min-height: 50px;
-                font-size: 0.75rem;
-                padding: 5px 3px;
-            }
-            
-            .et-hero-tab i {
-                display: block;
-                margin: 0 auto 5px;
-                font-size: 0.8rem;
-            }
-            
-            .et-hero-tab span {
-                display: block;
-                text-align: center;
-                font-size: 0.7rem;
-            }
-            
-            .user-profile-section {
-                padding: 5px;
-            }
-            
-            .user-name {
-                max-width: 150px;
-                font-size: 0.8rem;
-            }
-            
-            .user-avatar {
-                width: 32px;
-                height: 32px;
-                font-size: 14px;
-            }
-            
             .footer-content {
                 flex-direction: column;
                 gap: 30px;
@@ -968,9 +1100,13 @@
             .footer-brand, .footer-social {
                 min-width: 100%;
             }
+            
+            .mobile-nav-container {
+                width: 85%;
+            }
         }
 
-        @media (max-width: 320px) {
+        @media (max-width: 380px) {
             .login-title {
                 font-size: 1.5rem;
             }
@@ -983,28 +1119,21 @@
                 font-size: 1rem;
             }
             
-            .et-hero-tab {
-                font-size: 0.7rem;
-                padding: 4px 2px;
+            .mobile-user-icon {
+                font-size: 2rem;
             }
             
-            .user-name {
-                display: none;
-            }
-            
-            .user-info {
-                padding: 5px 8px;
+            .mobile-nav-header {
+                padding: 20px 15px;
             }
         }
 
-        /* Prevent horizontal scroll */
         html, body {
             max-width: 100%;
             overflow-x: hidden;
         }
 
-        /* Improve touch targets */
-        button, .et-hero-tab, .login-btn, .social-btn, .form-input {
+        button, .et-hero-tab, .login-btn, .form-input {
             min-height: 44px;
         }
 
@@ -1043,13 +1172,12 @@
             <span class="loader-letter">2</span>
             <span class="loader-letter">.</span>
             <span class="loader-letter">0</span>
-            
             <div class="loader"></div>
         </div>
         <div class="loader-subtitle">LOADING THE EXPERIENCE</div>
     </div>
 
-    <!-- Sticky Navigation -->
+    <!-- ===== DESKTOP NAVIGATION (hidden on mobile) ===== -->
     <div class="et-hero-tabs-container">
         <a class="et-hero-tab" href="index.html">
             <i class="fas fa-home"></i> <span>Home</span>
@@ -1075,21 +1203,17 @@
         <a class="et-hero-tab" href="contact.html">
             <i class="fas fa-envelope"></i> <span>Contact</span>
         </a>
-        <a class="et-hero-tab" href="signup.html">
-            <i class="fas fa-user-plus"></i> <span>Signup</span>
-        </a>
-        <a class="et-hero-tab active" href="login.html">
-            <i class="fas fa-sign-in-alt"></i> <span>Login</span>
-        </a>
-        
-        <!-- User Profile Section - Will be shown after login -->
+        <!-- User Authentication Container (desktop) -->
+        <div class="user-auth-container" id="userAuthContainer">
+            <!-- Injected via JS: Signup or User profile -->
+        </div>
+        <!-- User Profile Section (when logged in, desktop) will be shown/hidden -->
         <div class="user-profile-section" id="userProfileSection" style="display: none;">
             <div class="user-info" id="userInfo">
                 <div class="user-avatar" id="userAvatar">U</div>
                 <div class="user-name" id="userName">User</div>
                 <i class="fas fa-chevron-down" style="color: #ff9966; font-size: 0.8rem;"></i>
             </div>
-            
             <div class="user-dropdown" id="userDropdown">
                 <div class="user-dropdown-header">
                     <div class="user-dropdown-avatar" id="dropdownAvatar">U</div>
@@ -1098,35 +1222,56 @@
                         <div class="user-dropdown-email" id="dropdownEmail">user@email.com</div>
                     </div>
                 </div>
-                
                 <div class="user-dropdown-menu">
                     <a href="dashboard.html" class="user-dropdown-item">
-                        <i class="fas fa-tachometer-alt"></i>
-                        <span>Dashboard</span>
+                        <i class="fas fa-tachometer-alt"></i><span>Dashboard</span>
                     </a>
-                    
                     <a href="profile.html" class="user-dropdown-item">
-                        <i class="fas fa-user-circle"></i>
-                        <span>My Profile</span>
+                        <i class="fas fa-user-circle"></i><span>My Profile</span>
                     </a>
-                    
                     <a href="events.html" class="user-dropdown-item">
-                        <i class="fas fa-calendar-check"></i>
-                        <span>My Events</span>
+                        <i class="fas fa-calendar-check"></i><span>My Events</span>
                     </a>
-                    
                     <a href="settings.html" class="user-dropdown-item">
-                        <i class="fas fa-cog"></i>
-                        <span>Settings</span>
+                        <i class="fas fa-cog"></i><span>Settings</span>
                     </a>
-                    
                     <div class="user-dropdown-divider"></div>
-                    
                     <div class="user-dropdown-item logout" id="logoutBtn">
-                        <i class="fas fa-sign-out-alt"></i>
-                        <span>Logout</span>
+                        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MOBILE NAVIGATION (from index.html) ===== -->
+    <div class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <div class="mobile-nav-overlay" id="mobileNavOverlay">
+        <div class="mobile-nav-container">
+            <div class="mobile-nav-header">
+                <div class="mobile-user-info">
+                    <div class="mobile-user-icon"><i class="fas fa-user-circle"></i></div>
+                    <div class="mobile-user-details">
+                        <h4 id="mobileUserName">Guest</h4>
+                        <p id="mobileUserEmail">Not logged in</p>
+                    </div>
+                </div>
+                <button class="mobile-close-btn" id="mobileCloseBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="mobile-nav-menu">
+                <a href="index.html" class="mobile-nav-item"><i class="fas fa-home"></i> <span>Home</span></a>
+                <a href="previous.html" class="mobile-nav-item"><i class="fas fa-history"></i> <span>Previous Year</span></a>
+                <a href="events.html" class="mobile-nav-item"><i class="fas fa-calendar-alt"></i> <span>Events</span></a>
+                <a href="gallery.html" class="mobile-nav-item"><i class="fas fa-images"></i> <span>Gallery</span></a>
+                <a href="sponsors.html" class="mobile-nav-item"><i class="fas fa-handshake"></i> <span>Sponsorship</span></a>
+                <a href="about.html" class="mobile-nav-item"><i class="fas fa-info-circle"></i> <span>About</span></a>
+                <a href="team.html" class="mobile-nav-item"><i class="fas fa-users"></i> <span>Team</span></a>
+                <a href="contact.html" class="mobile-nav-item"><i class="fas fa-envelope"></i> <span>Contact</span></a>
+                <!-- Mobile Auth Buttons injected here -->
+                <div class="mobile-auth-buttons" id="mobileAuthButtons"></div>
             </div>
         </div>
     </div>
@@ -1170,10 +1315,7 @@
                         <input type="checkbox" id="rememberMe">
                         Remember me
                     </label>
-                    <a href="forgot-password.html" class="forgot-password">
-                    Forgot Password?
-                    </a>
-
+                    <a href="forgot-password.html" class="forgot-password">Forgot Password?</a>
                 </div>
 
                 <button type="submit" class="login-btn">
@@ -1239,62 +1381,40 @@
         // ============================================
         // BACKGROUND MUSIC MANAGEMENT
         // ============================================
-
         function initBackgroundMusic() {
             const bgMusic = document.getElementById('bgMusic');
             if (!bgMusic) return;
             
-            // Set volume to a comfortable level (25% - lower for login page)
             bgMusic.volume = 0.25;
             
-            // Try to autoplay immediately
             const playPromise = bgMusic.play();
             
             if (playPromise !== undefined) {
                 playPromise.catch(error => {
-                    // Autoplay was prevented - wait for user interaction
                     console.log('Autoplay prevented. Waiting for user interaction...');
                     
                     const enableMusic = () => {
-                        bgMusic.play().then(() => {
-                            console.log('Background music started after user interaction');
-                        }).catch(e => {
-                            console.log('Still cannot play music:', e);
-                        });
-                        
-                        // Remove event listeners after first interaction
+                        bgMusic.play().catch(e => console.log('Still cannot play music:', e));
                         document.removeEventListener('click', enableMusic);
                         document.removeEventListener('touchstart', enableMusic);
                         document.removeEventListener('keydown', enableMusic);
                         document.removeEventListener('scroll', enableMusic);
                     };
                     
-                    // Try to play on any user interaction
                     document.addEventListener('click', enableMusic, { once: true });
                     document.addEventListener('touchstart', enableMusic, { once: true });
                     document.addEventListener('keydown', enableMusic, { once: true });
                     document.addEventListener('scroll', enableMusic, { once: true });
                     
-                    // Also try to play when the page becomes visible
-                    document.addEventListener('visibilitychange', () => {
-                        if (document.visibilityState === 'visible') {
-                            enableMusic();
-                        }
-                    }, { once: true });
-                    
-                    // Try to play after loader finishes
                     setTimeout(enableMusic, 3000);
                 });
             }
             
-            // Handle tab visibility changes
             document.addEventListener('visibilitychange', () => {
                 if (bgMusic) {
                     if (document.hidden) {
-                        // Pause when tab is hidden
                         bgMusic.pause();
                     } else if (bgMusic.paused) {
-                        // Try to resume when tab becomes active
                         bgMusic.play().catch(e => console.log('Could not resume music:', e));
                     }
                 }
@@ -1302,10 +1422,8 @@
         }
 
         // ============================================
-        // USER SESSION MANAGEMENT
+        // USER SESSION MANAGEMENT (combined)
         // ============================================
-
-        // Check if user is already logged in
         function checkUserLogin() {
             const userData = localStorage.getItem('festronix_user_data');
             if (userData) {
@@ -1313,10 +1431,26 @@
                 showUserProfile(user);
                 return true;
             }
+            // Also check home page storage format
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                const userDataHome = localStorage.getItem('userData');
+                if (userDataHome) {
+                    try {
+                        const user = JSON.parse(userDataHome);
+                        const festUser = {
+                            name: user.firstName || user.name || 'User',
+                            email: user.email || '',
+                            token: user.token || ''
+                        };
+                        localStorage.setItem('festronix_user_data', JSON.stringify(festUser));
+                        showUserProfile(festUser);
+                        return true;
+                    } catch(e) {}
+                }
+            }
             return false;
         }
 
-        // Show user profile in navigation
         function showUserProfile(user) {
             const userProfileSection = document.getElementById('userProfileSection');
             const userName = document.getElementById('userName');
@@ -1325,81 +1459,150 @@
             const dropdownEmail = document.getElementById('dropdownEmail');
             const dropdownAvatar = document.getElementById('dropdownAvatar');
             
-            // Get first letter for avatar
             const firstLetter = user.name ? user.name.charAt(0).toUpperCase() : 'U';
             
-            // Update elements
             userName.textContent = user.name || 'User';
             userAvatar.textContent = firstLetter;
             dropdownName.textContent = user.name || 'User Name';
             dropdownEmail.textContent = user.email || 'user@email.com';
             dropdownAvatar.textContent = firstLetter;
             
-            // Show profile section
             userProfileSection.style.display = 'flex';
-            
-            // Hide login tab
-            $('.et-hero-tab[href="login.html"]').parent().hide();
+            // Hide auth container if visible
+            const authContainer = document.getElementById('userAuthContainer');
+            if (authContainer) authContainer.style.display = 'none';
         }
 
-        // Save user data to localStorage
         function saveUserData(user) {
             localStorage.setItem('festronix_user_data', JSON.stringify(user));
             if (document.getElementById('rememberMe').checked) {
                 localStorage.setItem('festronix_remember_me', 'true');
+                localStorage.setItem('festronix_user_email', user.email);
             }
         }
 
-        // Remove user data (logout)
         function removeUserData() {
             localStorage.removeItem('festronix_user_data');
             localStorage.removeItem('festronix_remember_me');
             localStorage.removeItem('festronix_user_email');
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userData');
         }
 
-        // Show notification
         function showNotification(message, type) {
-            // Remove existing notifications
             $('.notification').remove();
-            
             const notification = document.createElement('div');
             notification.className = `notification notification-${type}`;
             notification.innerHTML = `
                 <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
                 <span>${message}</span>
             `;
-            
             document.body.appendChild(notification);
-            
-            // Remove notification after 3 seconds
             setTimeout(() => {
                 notification.style.animation = 'slideOut 0.3s ease forwards';
                 setTimeout(() => {
-                    if (notification.parentNode) {
-                        notification.remove();
-                    }
+                    if (notification.parentNode) notification.remove();
                 }, 300);
             }, 3000);
         }
 
         // ============================================
+        // UPDATED USER AUTH DISPLAY (desktop + mobile)
+        // ============================================
+        function updateUserAuthDisplay() {
+            const container = document.getElementById('userAuthContainer');
+            const mobileAuth = document.getElementById('mobileAuthButtons');
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true' || localStorage.getItem('festronix_user_data');
+            
+            let htmlContent = '';
+            let mobileHtmlContent = '';
+            
+            if (isLoggedIn) {
+                let user;
+                const festData = localStorage.getItem('festronix_user_data');
+                if (festData) {
+                    user = JSON.parse(festData);
+                } else {
+                    const homeData = localStorage.getItem('userData');
+                    user = homeData ? JSON.parse(homeData) : { firstName: 'User' };
+                }
+                const displayName = user.name || user.firstName || 'User';
+                
+                // Desktop: user button
+                htmlContent = `
+                    <a class="user-auth-btn" id="userAuthBtn" href="profile.html">
+                        <i class="fas fa-user"></i>
+                        <span id="userAuthText">${displayName}</span>
+                    </a>
+                `;
+                // Mobile: profile + logout
+                mobileHtmlContent = `
+                    <a href="profile.html" class="mobile-profile-btn">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a href="#" class="mobile-login-btn" id="mobileLogoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                `;
+                document.getElementById('mobileUserName').innerText = displayName;
+                document.getElementById('mobileUserEmail').innerText = user.email || 'Logged in';
+            } else {
+                // Desktop: signup
+                htmlContent = `
+                    <a class="user-auth-btn" href="signup.html">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Signup</span>
+                    </a>
+                `;
+                // Mobile: login + signup
+                mobileHtmlContent = `
+                    <a href="login.html" class="mobile-login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Login</span>
+                    </a>
+                    <a href="signup.html" class="mobile-signup-btn">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Sign Up</span>
+                    </a>
+                `;
+                document.getElementById('mobileUserName').innerText = 'Guest';
+                document.getElementById('mobileUserEmail').innerText = 'Not logged in';
+            }
+            if (container) container.innerHTML = htmlContent;
+            if (mobileAuth) mobileAuth.innerHTML = mobileHtmlContent;
+            
+            // Attach logout event for mobile if logged in
+            if (isLoggedIn) {
+                const mobileLogout = document.getElementById('mobileLogoutBtn');
+                if (mobileLogout) {
+                    mobileLogout.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        if (confirm('Are you sure you want to logout?')) {
+                            removeUserData();
+                            updateUserAuthDisplay();
+                            document.getElementById('userProfileSection').style.display = 'none';
+                            if (container) container.style.display = 'block';
+                            showNotification('Logged out successfully!', 'success');
+                            setTimeout(() => window.location.href = 'index.html', 1000);
+                        }
+                    });
+                }
+            }
+        }
+
+        // ============================================
         // EVENT LISTENERS
         // ============================================
-
-        // Hide loader after 3 seconds
         window.addEventListener('load', function() {
             const loader = document.getElementById('loader');
-            
             setTimeout(function() {
                 loader.classList.add('loader-hidden');
-                
-                // Initialize background music
                 initBackgroundMusic();
-                
-                // Check if user is already logged in
-                if (checkUserLogin()) {
-                    showNotification('Welcome back!', 'success');
-                }
+                checkUserLogin();
+                updateUserAuthDisplay(); // Ensure mobile nav auth buttons
+                setActiveNavItem();
             }, 3000);
         });
 
@@ -1408,54 +1611,46 @@
             const passwordInput = document.getElementById('password');
             const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
             passwordInput.setAttribute('type', type);
-            
-            // Toggle eye icon
             this.classList.toggle('fa-eye');
             this.classList.toggle('fa-eye-slash');
         });
 
-        // Toggle user dropdown
-        document.getElementById('userInfo').addEventListener('click', function(e) {
-            e.stopPropagation();
-            const dropdown = document.getElementById('userDropdown');
-            dropdown.classList.toggle('active');
-        });
+        // Toggle user dropdown (desktop)
+        const userInfo = document.getElementById('userInfo');
+        if (userInfo) {
+            userInfo.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const dropdown = document.getElementById('userDropdown');
+                if (dropdown) dropdown.classList.toggle('active');
+            });
+        }
 
         // Close dropdown when clicking outside
         document.addEventListener('click', function(e) {
             const dropdown = document.getElementById('userDropdown');
             const userInfo = document.getElementById('userInfo');
-            
-            if (!userInfo.contains(e.target) && !dropdown.contains(e.target)) {
+            if (dropdown && userInfo && !userInfo.contains(e.target) && !dropdown.contains(e.target)) {
                 dropdown.classList.remove('active');
             }
         });
 
-        // Logout functionality
-        document.getElementById('logoutBtn').addEventListener('click', function() {
-            if (confirm('Are you sure you want to logout?')) {
-                removeUserData();
-                
-                // Hide user profile section
-                document.getElementById('userProfileSection').style.display = 'none';
-                
-                // Show login tab
-                $('.et-hero-tab[href="login.html"]').parent().show();
-                
-                // Show notification
-                showNotification('Logged out successfully!', 'success');
-                
-                // Redirect to home page after 1 second
-                setTimeout(() => {
-                    window.location.href = 'index.html';
-                }, 1000);
-            }
-        });
+        // Desktop logout
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    removeUserData();
+                    document.getElementById('userProfileSection').style.display = 'none';
+                    updateUserAuthDisplay();
+                    showNotification('Logged out successfully!', 'success');
+                    setTimeout(() => window.location.href = 'index.html', 1000);
+                }
+            });
+        }
 
         // ============================================
         // LOGIN FORM SUBMISSION
         // ============================================
-
         document.getElementById('loginForm').addEventListener('submit', async function(e) {
             e.preventDefault();
 
@@ -1480,9 +1675,8 @@
                     body: JSON.stringify({ email, password })
                 });
 
-                const text = await response.text(); // ✅ SAFE
+                const text = await response.text();
                 let data;
-
                 try {
                     data = JSON.parse(text);
                 } catch {
@@ -1492,30 +1686,30 @@
                 if (!response.ok || !data.success) {
                     throw new Error(data.error || "Login failed");
                 }
-                // User object for FESTRONIX system
+
                 const user = {
                     name: data.name,
                     email: email,
                     token: data.token
                 };
 
-                // Existing storage (keep)
                 localStorage.setItem("festronix_user_data", JSON.stringify(user));
-
-                // ✅ ADD THESE FOR HOME PAGE COMPATIBILITY
                 localStorage.setItem("isLoggedIn", "true");
                 localStorage.setItem("userData", JSON.stringify({
-                    firstName: data.name,   // Home page uses this
+                    firstName: data.name,
                     email: email
                 }));
-
 
                 if (rememberMe) {
                     localStorage.setItem("festronix_user_email", email);
                 }
 
                 showNotification("Login successful!", "success");
-
+                
+                // Update UI before redirect
+                updateUserAuthDisplay();
+                showUserProfile(user);
+                
                 setTimeout(() => {
                     window.location.href = "index.html";
                 }, 1200);
@@ -1530,23 +1724,63 @@
         });
 
         // ============================================
+        // MOBILE MENU INIT (from index.html)
+        // ============================================
+        function initMobileMenu() {
+            const btn = document.getElementById('mobileMenuBtn');
+            const overlay = document.getElementById('mobileNavOverlay');
+            const closeBtn = document.getElementById('mobileCloseBtn');
+            
+            if (!btn || !overlay || !closeBtn) return;
+            
+            const toggleMenu = () => {
+                overlay.classList.toggle('active');
+                document.body.style.overflow = overlay.classList.contains('active') ? 'hidden' : '';
+            };
+            
+            btn.addEventListener('click', toggleMenu);
+            closeBtn.addEventListener('click', toggleMenu);
+            
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    toggleMenu();
+                }
+            });
+            
+            const navItems = document.querySelectorAll('.mobile-nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', toggleMenu);
+            });
+        }
+
+        // Set active nav item based on current page
+        function setActiveNavItem() {
+            const currentPage = window.location.pathname.split('/').pop() || 'login.html';
+            const navLinks = document.querySelectorAll('.et-hero-tab');
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        // ============================================
         // INITIALIZATION
         // ============================================
-
         $(document).ready(function() {
-            // Auto-fill email from localStorage if remembered
             const rememberedEmail = localStorage.getItem('festronix_user_email');
             if (rememberedEmail) {
                 document.getElementById('email').value = rememberedEmail;
                 document.getElementById('rememberMe').checked = true;
             }
             
-            // Highlight current page in navigation
-            $('.et-hero-tab').removeClass('active');
-            $('.et-hero-tab[href="login.html"]').addClass('active');
-            
-            // Check if user is already logged in
+            setActiveNavItem();
             checkUserLogin();
+            updateUserAuthDisplay();
+            initMobileMenu();
         });
 
         // Prevent zoom on double tap for mobile
@@ -1559,7 +1793,6 @@
             lastTouchEnd = now;
         }, false);
 
-        // Improve touch interaction
         document.addEventListener('touchstart', function() {}, {passive: true});
     </script>
 </body>
